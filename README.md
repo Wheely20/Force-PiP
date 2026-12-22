@@ -32,3 +32,9 @@ Once a video is playing (or loaded while paused) on Netflix or Disney+, you can 
 - **Context Menu** *(Netflix & Disney+ only)*: Right-click anywhere on the page → **Picture-in-Picture (PiP) umschalten**.
 
 > **Note:** Because `disablePictureInPicture` is removed automatically, Chrome's built-in Global Media Controls (the media icon in the top-right toolbar) will also offer the native PiP button and working seek controls again.
+
+## License
+
+This project is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE) — free for personal and noncommercial use; commercial use is prohibited.
+
+Required Notice: Copyright 2026 Wheely20 (https://github.com/Wheely20/Force-PiP)
