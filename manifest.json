@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Force PiP — Picture-in-Picture",
+  "version": "1.0.0",
+  "description": "Aktiviert den Picture-in-Picture (PiP) Modus auf Netflix und Disney+ in Chrome.",
+  "permissions": [
+    "scripting",
+    "contextMenus",
+    "declarativeContent"
+  ],
+  "host_permissions": [
+    "https://*.netflix.com/*",
+    "https://*.disneyplus.com/*",
+    "https://*.hotstar.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Picture-in-Picture umschalten (Alt+P)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+P",
+        "mac": "Alt+P"
+      },
+      "description": "Picture-in-Picture Modus umschalten"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.netflix.com/*",
+        "https://*.disneyplus.com/*",
+        "https://*.hotstar.com/*"
+      ],
+      "js": [
+        "unlock.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://*.disneyplus.com/*",
+        "https://*.hotstar.com/*"
+      ],
+      "js": [
+        "disney-media-session.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ]
+}
